@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../widgets/greetings.dart';
 import '../widgets/healthcard.dart';
+import '../widgets/diagnosis.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -22,9 +23,15 @@ class HomePage extends StatelessWidget {
               ),
               const SizedBox(height:18),
 
-              const VehicleHealthCard(),
-
+              const VehicleHealthCard(
+                vehicleName: 'Tata Nexon EV',
+                lastServiceDate: '15 Jun 2025',
+                healthScore: 92,
+              ),
               //Diagnosis Section
+              const SizedBox(height: 22),
+              const DiagnosisSection(),
+              
 
               //QUick Diagnostics
 
