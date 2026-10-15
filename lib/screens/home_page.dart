@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import '../widgets/greetings.dart';
 import '../widgets/healthcard.dart';
 import '../widgets/diagnosis.dart';
+import '../widgets/quickdiagnose.dart';
+import '../widgets/recentdianosis.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -34,8 +36,11 @@ class HomePage extends StatelessWidget {
               
 
               //QUick Diagnostics
-
+              const SizedBox(height: 24),
+              const QuickDiagnostics(), 
               //Recent Diagnosis
+              const SizedBox(height: 24),
+              const RecentDiagnoses(),
 
               //AI Recommendations
 

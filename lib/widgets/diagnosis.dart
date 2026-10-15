@@ -1,5 +1,6 @@
-
 import 'package:flutter/material.dart';
+import '../screens/Dianosisscreen.dart';
+import '../models/diagnosisresult.dart';
 
 class DiagnosisSection extends StatefulWidget {
   const DiagnosisSection({super.key});
@@ -28,6 +29,47 @@ class _DiagnosisSectionState extends State<DiagnosisSection> {
     );
   }
 
+  void _submitDiagnosis() {
+    final problem = _controller.text.trim();
+
+    if (problem.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Please describe your vehicle problem.'),
+        ),
+      );
+      return;
+    }
+
+    final sampleResult = DiagnosisResult(
+      title: 'Possible engine-related issue',
+      explanation:
+          'Further inspection is needed to identify the cause.',
+      possibleCauses: [
+        'Mechanical component issue',
+        'Lubrication-related issue',
+      ],
+      recommendations: [
+        'Check the vehicle manual',
+        'Seek a qualified inspection if needed',
+      ],
+      safetyAdvice:
+          'Stop safely if severe knocking or other warning signs occur.',
+      severity: 'Medium',
+    );
+
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => DiagnosisPage(
+          problem: problem,
+          result: sampleResult,
+        ),
+      ),
+    );
+  }
+  
+
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -50,6 +92,10 @@ class _DiagnosisSectionState extends State<DiagnosisSection> {
         TextField(
           controller: _controller,
           maxLines: 3,
+          textInputAction: TextInputAction.done,
+          onSubmitted:(_){
+            _submitDiagnosis();
+          },
           decoration: InputDecoration(
             hintText: 'Describe your vehicle problem...',
             prefixIcon: const Icon(
@@ -95,6 +141,17 @@ class _DiagnosisSectionState extends State<DiagnosisSection> {
               label: const Text('Upload'),
             ),
           ],
+        ),
+
+        const SizedBox(height: 10),
+
+        SizedBox(
+          width: double.infinity,
+          child: ElevatedButton.icon(
+            onPressed: _submitDiagnosis,
+            icon: const Icon(Icons.send_rounded),
+            label: const Text('Diagnose Problem'),
+          ),
         ),
 
         // Suggested problems

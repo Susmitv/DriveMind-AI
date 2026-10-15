@@ -44,7 +44,7 @@ class VehicleHealthCard extends StatelessWidget {
                         ),
                         const SizedBox(width: 8),
                         Text(
-                          '$vehicleName',
+                          vehicleName,
                           style: const TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w700,
