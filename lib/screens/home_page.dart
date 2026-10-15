@@ -4,9 +4,28 @@ import '../widgets/healthcard.dart';
 import '../widgets/diagnosis.dart';
 import '../widgets/quickdiagnose.dart';
 import '../widgets/recentdianosis.dart';
+import '../widgets/recommendation.dart';
+import '../models/airecommend.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
+  static const AIRecommendation _sampleRecommendation =
+    AIRecommendation(
+      title: 'Check Your Battery Health',
+      explanation:
+          'Battery-related problems can sometimes indicate '
+          'a charging-system issue. Consider reviewing your '
+          'service history and arranging an inspection if '
+          'the problem recurs.',
+      priority: 'Medium',
+      supportingEvidence: [
+        'Illustrative battery-related history',
+      ],
+      recommendedActions: [
+        'Review the vehicle service history',
+        'Arrange an inspection if the problem recurs',
+      ],
+    );
 
   @override
   Widget build(BuildContext context) {
@@ -43,6 +62,10 @@ class HomePage extends StatelessWidget {
               const RecentDiagnoses(),
 
               //AI Recommendations
+              const SizedBox(height: 24),
+              const RecommendationCard(
+                recommendation: _sampleRecommendation,
+              ),
 
             ],
           ), 
